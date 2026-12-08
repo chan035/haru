@@ -263,8 +263,10 @@ function cells(n) {
 function carve(chars, off, inner, color) {
   const gap = inner * 0.045, rects = cells(chars.length).map(([fx, fy, fw, fh]) => [off + inner * fx + gap / 2, off + inner * fy + gap / 2, inner * fw - gap, inner * fh - gap]);
   // 굵기: 글자마다 뭉개지지 않는 가장 굵은 값을 구하고, 서로 너무 차이 나지 않게 가장 가는 글자의 1.35배까지만 허용한다
-  const fit = (ch, r) => { let lw = Math.min(r[2], r[3]) * 0.15; if (!isHangul(ch)) return lw;
-    for (let pass = 0; pass < 5; pass++) { let lim = lw; for (const b of place(ch, ...r, lw)) if (b.k) { const [nw, nh] = NEED[b.j]; lim = Math.min(lim, b.w / nw, b.h / nh); } if (lim >= lw * 0.985) break; lw = Math.max(5, lim); } return lw; };
+  const fit = (ch, r) => { const hi0 = Math.min(r[2], r[3]) * 0.15; if (!isHangul(ch)) return hi0;
+    const ok = lw => place(ch, ...r, lw).every(b => !b.k || (b.w >= NEED[b.j][0] * lw && b.h >= NEED[b.j][1] * lw));
+    let lo = 4, hi = hi0; if (ok(hi)) return hi;
+    for (let i = 0; i < 14; i++) { const mid = (lo + hi) / 2; ok(mid) ? lo = mid : hi = mid; } return lo; };
   const each = chars.map((ch, i) => fit(ch, rects[i])), thin = Math.min(...each), lws = each.map(v => Math.min(v, thin * 1.35));
   cx.strokeStyle = color; cx.fillStyle = color; cx.lineJoin = 'round'; cx.lineCap = 'round';
   chars.forEach((ch, i) => {
