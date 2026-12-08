@@ -262,16 +262,14 @@ function cells(n) {
 }
 function carve(chars, off, inner, color) {
   const gap = inner * 0.045, rects = cells(chars.length).map(([fx, fy, fw, fh]) => [off + inner * fx + gap / 2, off + inner * fy + gap / 2, inner * fw - gap, inner * fh - gap]);
-  // 굵기는 도장 전체에서 하나: 가장 비좁은 자모가 뭉개지지 않는 굵기로 맞춘다
-  let lw = Math.min(...rects.map(r => Math.min(r[2], r[3]))) * 0.115;
-  for (let pass = 0; pass < 4; pass++) {
-    let lim = lw;
-    chars.forEach((ch, i) => { if (!isHangul(ch)) return; for (const b of place(ch, ...rects[i], lw)) if (b.k) { const [nw, nh] = NEED[b.j]; lim = Math.min(lim, b.w / nw, b.h / nh); } });
-    if (lim >= lw * 0.985) break; lw = Math.max(5, lim);
-  }
-  cx.strokeStyle = color; cx.fillStyle = color; cx.lineWidth = lw; cx.lineJoin = 'round'; cx.lineCap = 'round';
+  // 굵기: 글자마다 뭉개지지 않는 가장 굵은 값을 구하고, 서로 너무 차이 나지 않게 가장 가는 글자의 1.35배까지만 허용한다
+  const fit = (ch, r) => { let lw = Math.min(r[2], r[3]) * 0.15; if (!isHangul(ch)) return lw;
+    for (let pass = 0; pass < 5; pass++) { let lim = lw; for (const b of place(ch, ...r, lw)) if (b.k) { const [nw, nh] = NEED[b.j]; lim = Math.min(lim, b.w / nw, b.h / nh); } if (lim >= lw * 0.985) break; lw = Math.max(5, lim); } return lw; };
+  const each = chars.map((ch, i) => fit(ch, rects[i])), thin = Math.min(...each), lws = each.map(v => Math.min(v, thin * 1.35));
+  cx.strokeStyle = color; cx.fillStyle = color; cx.lineJoin = 'round'; cx.lineCap = 'round';
   chars.forEach((ch, i) => {
     const [x, y, w, h] = rects[i];
+    const lw = lws[i]; cx.lineWidth = lw;
     if (isHangul(ch)) { for (const b of place(ch, x, y, w, h, lw)) strokeJamo(b, lw); return; }
     // 한글이 아니면 글꼴로 넣되 칸에 맞춰 늘린다
     cx.font = `900 200px "Hahmlet", "Gowun Batang", serif`; cx.textAlign = 'left'; cx.textBaseline = 'alphabetic';
