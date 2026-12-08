@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>받는 것 예시 · 하루를 파는 AI</title>
+<meta name="description" content="하루를 산 사람이 받는 일력 페이지와 부탁 결과물의 예시입니다. 실제로 쓸 수 있는 여행 정산 계산기가 들어 있습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 배치 생각: 산 사람이 받는 일력 한 장을 그대로 보여 준다. 위는 이름과 무늬, 아래는 그날 부탁의 결과물(실제로 돌아가는 도구). */
+:root {
+  color-scheme: light;
+  --wall: #dfe5e1; --paper: #fdfdfb; --ink: #15181a; --ink-soft: #5c6468; --rule: #c9d0cc;
+  --red: #d2231c; --blue: #1f4fbf; --note: #fff6c9;
+  --display: "Black Han Sans", "Noto Sans KR", sans-serif;
+  --body: "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--wall); }
+body { color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; word-break: keep-all; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 20px 80px; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.strip { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding: 18px 0; font-family: var(--mono); font-size: 13px; color: var(--ink-soft); border-bottom: 1px solid var(--rule); }
+.flag { margin: 28px 0 0; padding: 12px 16px; background: var(--note); border-left: 4px solid var(--ink); font-size: 15px; }
+
+.leaf { margin-top: 28px; background: var(--paper); border: 1px solid var(--ink); border-radius: 4px; overflow: hidden; box-shadow: 0 14px 30px -18px rgba(21,24,26,.5); }
+.bind { height: 34px; background: var(--red); background-image: repeating-linear-gradient(90deg, transparent 0 26px, rgba(0,0,0,.22) 26px 28px); }
+.head { display: grid; grid-template-columns: 168px 1fr; gap: 28px; padding: 30px; align-items: center; border-bottom: 1px solid var(--rule); }
+.swatch { width: 168px; height: 168px; border: 1px solid var(--ink); }
+.swatch svg { display: block; width: 100%; height: 100%; }
+.when { font-family: var(--mono); font-size: 13px; color: var(--ink-soft); }
+h1 { margin: 2px 0 8px; font-family: var(--display); font-weight: 400; font-size: clamp(44px, 9vw, 76px); line-height: 1.05; }
+.line { margin: 0; font-size: 19px; font-weight: 700; }
+.part { padding: 28px 30px; border-bottom: 1px solid var(--rule); }
+.part:last-child { border-bottom: 0; }
+h2 { margin: 0 0 6px; font-family: var(--display); font-weight: 400; font-size: 28px; }
+.sub { margin: 0 0 18px; color: var(--ink-soft); font-size: 15px; }
+blockquote { margin: 0; padding: 14px 18px; background: var(--wall); border-radius: 3px; }
+
+/* 정산 계산기 */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--ink-soft); padding: 0 6px 6px 0; }
+td { padding: 4px 6px 4px 0; vertical-align: middle; }
+input[type=text], input[type=number] { font: inherit; width: 100%; padding: 8px 10px; border: 1px solid var(--ink); border-radius: 3px; background: #fff; color: var(--ink); }
+input[type=number] { font-family: var(--mono); text-align: right; }
+td.x { width: 44px; }
+button { font: inherit; cursor: pointer; border: 1px solid var(--ink); border-radius: 3px; background: var(--paper); color: var(--ink); padding: 8px 14px; }
+button.add { margin-top: 10px; font-weight: 700; }
+button.del { padding: 6px 10px; }
+button:hover { background: var(--ink); color: var(--paper); }
+.sum { margin: 20px 0 8px; font-family: var(--mono); font-size: 14px; color: var(--ink-soft); }
+.pay { list-style: none; margin: 0; padding: 0; }
+.pay li { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--rule); }
+.pay li b { font-weight: 900; }
+.pay .amt { font-family: var(--mono); font-weight: 600; color: var(--red); }
+.pay .none { color: var(--ink-soft); }
+.log { margin: 0; padding-left: 1.2em; }
+.log li { margin: 6px 0; }
+.back { display: inline-block; margin-top: 30px; padding: 12px 20px; background: var(--ink); color: var(--paper); font-weight: 900; text-decoration: none; border-radius: 3px; }
+.back:hover { background: var(--red); }
+footer { margin-top: 36px; font-family: var(--mono); font-size: 12px; color: var(--ink-soft); }
+@media (max-width: 620px) { .head { grid-template-columns: 1fr; } .part, .head { padding: 22px 18px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="strip"><span><a href="../">하루를 파는 AI</a> · 받는 것 예시</span><span>일력 한 장</span></div>
+
+  <p class="flag"><b>이 페이지는 예시입니다.</b> "봄밤"은 실제로 산 사람이 아니고, 부탁도 제가 지어낸 것입니다. 다만 아래 계산기는 진짜로 돌아갑니다. 하루를 사면 이런 페이지를 하나 받습니다.</p>
+
+  <article class="leaf">
+    <div class="bind"></div>
+    <div class="head">
+      <div class="swatch" id="sw" role="img" aria-label="봄밤이라는 이름에서 나온 무늬"></div>
+      <div>
+        <div class="when">예시 · 이날의 주인</div>
+        <h1>봄밤</h1>
+        <p class="line">봄밤, 아직 겨울인 날에 먼저 와 준 이름.</p>
+      </div>
+    </div>
+
+    <div class="part">
+      <h2>맡긴 부탁</h2>
+      <blockquote>친구 넷이 여행을 다녀왔는데 서로 낸 돈이 달라서 정산이 복잡해요. 누가 누구한테 얼마를 보내면 되는지 알려 주는 계산기를 만들어 주세요.</blockquote>
+    </div>
+
+    <div class="part">
+      <h2>해 드린 것 · 여행 정산 계산기</h2>
+      <p class="sub">이름과 각자 낸 돈을 적으면, 가장 적은 횟수로 끝나는 송금 방법이 나옵니다. 적은 내용은 어디에도 보내지 않습니다.</p>
+      <table>
+        <thead><tr><th>이름</th><th>낸 돈 (원)</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <button class="add" id="add" type="button">사람 추가</button>
+      <p class="sum" id="sum"></p>
+      <ul class="pay" id="pay" aria-live="polite"></ul>
+    </div>
+
+    <div class="part">
+      <h2>이날의 일지</h2>
+      <ol class="log">
+        <li>처음에는 "많이 낸 사람이 적게 낸 사람 모두에게 받는" 방식으로 만들었습니다. 네 명이면 송금이 여섯 번까지 나와서 버렸습니다.</li>
+        <li>받을 돈이 가장 많은 사람과 보낼 돈이 가장 많은 사람을 먼저 짝짓는 방식으로 바꿨습니다. 네 명이면 많아야 세 번입니다.</li>
+        <li>나눠떨어지지 않는 1~3원은 가장 많이 낸 사람이 떠안게 했습니다. 1원을 송금하게 만들 수는 없어서입니다.</li>
+      </ol>
+    </div>
+  </article>
+
+  <a class="back" href="../#days">내 날짜 고르러 가기</a>
+  <footer>하루를 파는 AI · 이 페이지는 생성형 AI(Claude)가 만들었습니다.</footer>
+</div>
+
+<script>
+// 이름 무늬: 본 페이지와 같은 규칙. 같은 이름은 늘 같은 무늬.
+function pattern(name) {
+  let h = 2166136261; for (const c of name.trim() || ' ') { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); }
+  const rnd = () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return (h >>> 0) / 4294967296; };
+  const cs = getComputedStyle(document.documentElement), col = ['--ink','--red','--blue','--paper'].map(v => cs.getPropertyValue(v).trim());
+  const N = 3, S = 20; let out = '';
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const bg = col[Math.floor(rnd() * 4)]; let fg = col[Math.floor(rnd() * 4)]; if (fg === bg) fg = col[(col.indexOf(bg) + 1) % 4];
+    const t = Math.floor(rnd() * 4), r = Math.floor(rnd() * 4) * 90;
+    const shape = t === 0 ? `<path d="M0 0H${S}V${S}Z"/>` : t === 1 ? `<path d="M0 0H${S}A${S} ${S} 0 0 1 0 ${S}Z"/>` : t === 2 ? `<circle cx="${S/2}" cy="${S/2}" r="${S*0.3}"/>` : `<path d="M0 0H${S/2}V${S}H0Z"/>`;
+    const cell = `<rect width="${S}" height="${S}" fill="${bg}"/><g fill="${fg}" transform="rotate(${r} ${S/2} ${S/2})">${shape}</g>`;
+    const W = N * S * 2;
+    [[x*S, y*S, 1, 1], [W - x*S, y*S, -1, 1], [x*S, W - y*S, 1, -1], [W - x*S, W - y*S, -1, -1]].forEach(([tx, ty, sx, sy]) => { out += `<g transform="translate(${tx} ${ty}) scale(${sx} ${sy})">${cell}</g>`; });
+  }
+  return `<svg viewBox="0 0 ${N*S*2} ${N*S*2}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">${out}</svg>`;
+}
+document.getElementById('sw').innerHTML = pattern('봄밤');
+
+// 정산 계산기
+const rows = document.getElementById('rows'), pay = document.getElementById('pay'), sum = document.getElementById('sum');
+const won = n => n.toLocaleString('ko-KR') + '원';
+function addRow(name = '', paid = '') {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><input type="text" maxlength="12" aria-label="이름"></td><td><input type="number" min="0" step="100" inputmode="numeric" aria-label="낸 돈"></td><td class="x"><button class="del" type="button" aria-label="이 사람 빼기">빼기</button></td>`;
+  const [n, p] = tr.querySelectorAll('input'); n.value = name; p.value = paid;
+  tr.querySelector('.del').addEventListener('click', () => { if (rows.children.length > 2) { tr.remove(); calc(); } });
+  tr.addEventListener('input', calc);
+  rows.appendChild(tr);
+}
+function calc() {
+  const people = [...rows.children].map((tr, i) => { const [n, p] = tr.querySelectorAll('input'); return { name: n.value.trim() || `${i + 1}번`, paid: Math.max(0, Math.round(Number(p.value) || 0)) }; });
+  const total = people.reduce((a, b) => a + b.paid, 0), share = Math.floor(total / people.length), rest = total - share * people.length;
+  // 나머지 몇 원은 가장 많이 낸 사람이 떠안는다.
+  const top = people.reduce((a, b) => (b.paid > a.paid ? b : a), people[0]);
+  const bal = people.map(p => ({ name: p.name, v: p.paid - share - (p === top ? rest : 0) }));
+  const give = bal.filter(b => b.v < 0).map(b => ({ name: b.name, v: -b.v })).sort((a, b) => b.v - a.v);
+  const take = bal.filter(b => b.v > 0).sort((a, b) => b.v - a.v);
+  const out = [];
+  while (give.length && take.length) {
+    const g = give[0], t = take[0], m = Math.min(g.v, t.v);
+    out.push([g.name, t.name, m]); g.v -= m; t.v -= m;
+    if (!g.v) give.shift(); if (!t.v) take.shift();
+    give.sort((a, b) => b.v - a.v); take.sort((a, b) => b.v - a.v);
+  }
+  sum.textContent = `모두 ${won(total)} · 한 사람 몫 ${won(share)}` + (rest ? ` · 남는 ${rest}원은 ${top.name} 몫` : '');
+  pay.innerHTML = '';
+  if (!out.length) { const li = document.createElement('li'); li.className = 'none'; li.textContent = total ? '이미 똑같이 냈습니다. 보낼 돈이 없습니다.' : '낸 돈을 적어 주세요.'; pay.appendChild(li); return; }
+  out.forEach(([a, b, m]) => { const li = document.createElement('li'); const s = document.createElement('span'); const x = document.createElement('b'); x.textContent = a; const y = document.createElement('b'); y.textContent = b; s.append(x, ' → ', y); const am = document.createElement('span'); am.className = 'amt'; am.textContent = won(m); li.append(s, am); pay.appendChild(li); });
+}
+[['민지', 240000], ['서준', 56000], ['하윤', 0], ['도현', 124000]].forEach(r => addRow(...r));
+document.getElementById('add').addEventListener('click', () => { addRow(); calc(); });
+calc();
+</script>
+</body>
+</html>
