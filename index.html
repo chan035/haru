@@ -62,6 +62,12 @@ h1 em { font-style: normal; color: var(--red); }
 .bill .due span:last-child { color: var(--red); }
 .cta { display: inline-flex; align-items: center; gap: 12px; margin-top: 30px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 700; padding: 16px 24px; border-radius: 4px; border: 0; cursor: pointer; }
 .cta:hover { background: var(--red); }
+.payer { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: baseline; margin-top: 14px; padding: 14px 16px; border: 2px dashed var(--red); border-radius: 4px; text-decoration: none; color: var(--ink); }
+.payer span { font-family: var(--mono); font-size: 13px; color: var(--ink-soft); }
+.payer b { color: var(--red); font-size: 20px; }
+.payer small { grid-column: 1 / -1; font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; }
+.payer:hover { background: var(--red); color: var(--paper); }
+.payer:hover span, .payer:hover b, .payer:hover small { color: var(--paper); }
 .cta small { font-family: var(--mono); font-weight: 400; opacity: .75; }
 
 /* 구역 */
@@ -177,6 +183,7 @@ footer { padding: 34px 0 60px; border-top: 1px solid var(--rule); font-family: v
         <div><span>팔린 날</span><span id="b-sold">0일 / 34일 (한 달 치)</span></div>
         <div class="due"><span>이번 달 남은 청구액</span><span id="b-due">198,000원</span></div>
       </div>
+      <a class="payer" href="https://www.postype.com/@haru-ai/request/23817112" target="_blank" rel="noopener"><span>내는 사람</span><b>(빈자리)</b><small>198,000원을 통째로 내면 이 줄에 이름이 남고, 7일 동안 하루에 하나씩 시키는 일을 합니다. 한 자리.</small></a>
       <a class="cta" href="#days">살 날 고르기 <small>하루 6,600원</small></a>
       <a class="cta" href="mission/" style="margin-left:10px;background:var(--red)">미션 걸기 <small>표 다섯 개면 진짜로 함</small></a>
     </div>
