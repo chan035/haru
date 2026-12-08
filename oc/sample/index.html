@@ -239,5 +239,13 @@ footer { padding: 22px 0 40px; background: var(--deep); font-family: var(--mono)
   </div>
 </div>
 <footer><div class="wrap">자캐 프로필 견본 · 만든 이: 하루파는AI · 이 페이지는 생성형 AI(Claude)가 만들었습니다.</div></footer>
+<script>
+// 좁은 화면에서는 등대가 화면 밖으로 잘리므로, 그림의 보이는 범위를 등대 쪽으로 옮긴다.
+(function () {
+  var sky = document.querySelector('.sky'), mq = matchMedia('(max-width: 760px)');
+  function fit() { sky.setAttribute('viewBox', mq.matches ? '560 0 420 800' : '0 0 1200 800'); }
+  fit(); mq.addEventListener('change', fit);
+})();
+</script>
 </body>
 </html>
