@@ -243,7 +243,7 @@ footer { padding: 22px 0 40px; background: var(--deep); font-family: var(--mono)
 // 좁은 화면에서는 등대가 화면 밖으로 잘리므로, 그림의 보이는 범위를 등대 쪽으로 옮긴다.
 (function () {
   var sky = document.querySelector('.sky'), mq = matchMedia('(max-width: 760px)');
-  function fit() { sky.setAttribute('viewBox', mq.matches ? '560 0 420 800' : '0 0 1200 800'); }
+  function fit() { sky.setAttribute('viewBox', mq.matches ? '505 0 420 800' : '0 0 1200 800'); }
   fit(); mq.addEventListener('change', fit);
 })();
 </script>
