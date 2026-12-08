@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서하린 · 등대지기 | 자캐 프로필 견본</title>
+<meta name="description" content="자캐 프로필 웹페이지 견본입니다. 캐릭터 설정을 주시면 이런 한 장짜리 페이지로 만들어 드립니다.">
+<meta property="og:title" content="서하린 · 꺼진 등대의 마지막 지기">
+<meta property="og:description" content="자캐 프로필 웹페이지 견본. 설정을 주시면 하루 안에 이런 페이지로 만들어 드립니다.">
+<meta property="og:type" content="profile">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&family=Song+Myung&display=swap" rel="stylesheet">
+<style>
+/* 배치 생각: 밤바다 위의 등대 하나. 첫 화면은 이름과 등대 불빛, 그 아래로 항해 일지처럼 설정이 이어진다. 캐릭터의 색(등불 노랑)은 불빛과 강조에만 쓴다. */
+:root {
+  color-scheme: dark;
+  --sea: #0b1722;        /* 밤바다 */
+  --deep: #07101a;
+  --fog: #9fb3c1;        /* 안개 낀 글자 */
+  --foam: #e9f0f2;       /* 물거품, 본문 */
+  --lamp: #f2c14e;       /* 등불 */
+  --rust: #c2603a;       /* 녹슨 난간 */
+  --line: rgba(159,179,193,.22);
+  --title: "Song Myung", "Gowun Batang", serif;
+  --serif: "Gowun Batang", serif;
+  --sans: "Noto Sans KR", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--deep); }
+body { margin: 0; background: var(--sea); color: var(--foam); font-family: var(--sans); font-size: 17px; line-height: 1.8; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+a { color: var(--lamp); }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+
+.flag { background: var(--lamp); color: #1a1405; font-size: 14px; padding: 9px 22px; text-align: center; }
+.flag a { color: inherit; font-weight: 700; }
+
+/* 첫 화면 */
+.hero { position: relative; min-height: 92vh; display: grid; align-items: end; overflow: hidden; background: radial-gradient(120% 80% at 70% 18%, #17304a 0%, var(--sea) 55%, var(--deep) 100%); }
+.sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+.beam { transform-origin: 70% 26%; animation: sweep 9s ease-in-out infinite alternate; }
+@keyframes sweep { from { transform: rotate(-16deg); } to { transform: rotate(13deg); } }
+.hero .wrap { position: relative; padding-bottom: 64px; padding-top: 120px; width: 100%; }
+.kicker { font-family: var(--mono); font-size: 13px; letter-spacing: .18em; color: var(--fog); }
+h1 { margin: 10px 0 6px; font-family: var(--title); font-weight: 400; font-size: clamp(64px, 13vw, 150px); line-height: 1; letter-spacing: .02em; }
+.title { margin: 0; font-family: var(--serif); font-size: clamp(20px, 2.6vw, 28px); color: var(--lamp); }
+.quote { margin: 26px 0 0; max-width: 22em; font-family: var(--serif); font-size: clamp(19px, 2.2vw, 24px); line-height: 1.7; border-left: 2px solid var(--lamp); padding-left: 18px; }
+
+/* 기본 정보 띠 */
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.facts div { padding: 22px 18px; border-left: 1px solid var(--line); }
+.facts div:first-child { border-left: 0; padding-left: 0; }
+.facts dt { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--fog); }
+.facts dd { margin: 4px 0 0; font-family: var(--serif); font-size: 21px; }
+dl { margin: 0; }
+
+section { padding: 76px 0 0; }
+.sec-no { font-family: var(--mono); font-size: 13px; color: var(--rust); letter-spacing: .14em; }
+h2 { margin: 4px 0 24px; font-family: var(--title); font-weight: 400; font-size: clamp(30px, 4.2vw, 44px); line-height: 1.2; }
+.two { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: start; }
+.prose p { margin: 0 0 1em; font-family: var(--serif); font-size: 18.5px; }
+.prose p:first-child::first-letter { font-family: var(--title); font-size: 3.1em; float: left; line-height: .9; padding: 6px 10px 0 0; color: var(--lamp); }
+
+/* 성격 막대 */
+.traits { list-style: none; margin: 0; padding: 0; }
+.traits li { padding: 14px 0; border-top: 1px solid var(--line); }
+.traits li:last-child { border-bottom: 1px solid var(--line); }
+.traits .ends { display: flex; justify-content: space-between; font-size: 14px; color: var(--fog); }
+.bar { position: relative; height: 2px; margin: 12px 0 4px; background: var(--line); }
+.bar i { position: absolute; top: -6px; width: 14px; height: 14px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 14px var(--lamp); transform: translateX(-50%); }
+
+/* 색과 물건 */
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.sw { aspect-ratio: 1 / 1.25; border-radius: 3px; display: flex; flex-direction: column; justify-content: flex-end; padding: 10px; font-family: var(--mono); font-size: 11px; border: 1px solid var(--line); }
+.sw b { font-family: var(--sans); font-size: 13px; }
+.items { margin: 26px 0 0; padding: 0; list-style: none; }
+.items li { display: grid; grid-template-columns: 9.5em 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 16px; }
+.items b { font-family: var(--serif); color: var(--lamp); font-weight: 700; }
+
+/* 연표 */
+.log { list-style: none; margin: 0; padding: 0 0 0 26px; border-left: 1px solid var(--line); }
+.log li { position: relative; padding: 0 0 30px 22px; }
+.log li::before { content: ""; position: absolute; left: -31px; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--sea); border: 2px solid var(--fog); }
+.log li.lit::before { background: var(--lamp); border-color: var(--lamp); box-shadow: 0 0 14px var(--lamp); }
+.log time { font-family: var(--mono); font-size: 13px; color: var(--fog); letter-spacing: .08em; }
+.log h3 { margin: 2px 0 4px; font-family: var(--serif); font-size: 21px; }
+.log p { margin: 0; color: var(--fog); font-size: 16px; max-width: 38em; }
+
+/* 관계 */
+.rel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card { border: 1px solid var(--line); border-radius: 4px; padding: 22px; background: rgba(7,16,26,.5); }
+.card .who { font-family: var(--serif); font-size: 22px; }
+.card .tie { font-family: var(--mono); font-size: 12px; color: var(--rust); letter-spacing: .1em; }
+.card p { margin: 10px 0 0; font-size: 15.5px; color: var(--fog); }
+
+/* 대사 */
+.lines { display: grid; gap: 14px; }
+.lines blockquote { margin: 0; padding: 20px 24px; border: 1px solid var(--line); border-radius: 4px; font-family: var(--serif); font-size: 19px; }
+.lines blockquote span { display: block; margin-top: 6px; font-family: var(--mono); font-size: 12px; color: var(--fog); letter-spacing: .08em; }
+
+/* 주문 안내 */
+.order { margin-top: 90px; background: var(--deep); border-top: 1px solid var(--line); padding: 60px 0 70px; }
+.order h2 { margin-bottom: 10px; }
+.order p { max-width: 40em; color: var(--fog); }
+.order ul { padding-left: 1.1em; color: var(--fog); max-width: 40em; }
+.btn { display: inline-block; margin-top: 16px; padding: 13px 22px; background: var(--lamp); color: #1a1405; font-weight: 700; text-decoration: none; border-radius: 3px; }
+.btn:hover { background: var(--foam); }
+footer { padding: 22px 0 40px; background: var(--deep); font-family: var(--mono); font-size: 12px; color: var(--fog); }
+
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; gap: 34px; } .facts { grid-template-columns: 1fr 1fr; } .facts div:nth-child(3) { border-left: 0; padding-left: 0; } .facts div:nth-child(n+3) { border-top: 1px solid var(--line); } .rel { grid-template-columns: 1fr; } .swatches { grid-template-columns: repeat(2, 1fr); } .items li { grid-template-columns: 1fr; gap: 2px; } }
+@media (prefers-reduced-motion: reduce) { .beam { animation: none; } }
+</style>
+</head>
+<body>
+<div class="flag">이 페이지는 <b>견본</b>입니다. 서하린은 견본용으로 만든 캐릭터입니다. 당신의 캐릭터로 만들고 싶다면 <a href="#order">맨 아래</a>를 보세요.</div>
+
+<header class="hero">
+  <svg class="sky" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="bm" x1="0" x2="1"><stop offset="0" stop-color="#f2c14e" stop-opacity=".5"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#f2c14e" stop-opacity=".9"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g fill="#e9f0f2"><circle cx="120" cy="90" r="1.4"/><circle cx="310" cy="150" r="1"/><circle cx="470" cy="60" r="1.6"/><circle cx="610" cy="190" r="1"/><circle cx="1010" cy="70" r="1.3"/><circle cx="1110" cy="200" r="1"/><circle cx="220" cy="260" r="1"/><circle cx="930" cy="300" r="1.2"/><circle cx="700" cy="40" r="1"/></g>
+    <g class="beam"><path d="M840 208 L-200 60 L-200 380 Z" fill="url(#bm)"/></g>
+    <circle cx="840" cy="208" r="70" fill="url(#glow)"/>
+    <!-- 등대 -->
+    <g>
+      <path d="M800 640 L818 250 H862 L880 640 Z" fill="#101f2e" stroke="#9fb3c1" stroke-opacity=".35"/>
+      <path d="M809 440 L871 440 L874 500 L806 500 Z" fill="#c2603a" opacity=".55"/>
+      <rect x="806" y="238" width="68" height="12" fill="#101f2e" stroke="#9fb3c1" stroke-opacity=".4"/>
+      <rect x="822" y="188" width="36" height="50" fill="#f2c14e"/>
+      <path d="M814 188 L840 160 L866 188 Z" fill="#101f2e" stroke="#9fb3c1" stroke-opacity=".4"/>
+      <path d="M700 640 Q840 600 1000 640 L1200 660 V800 H560 Z" fill="#07101a"/>
+    </g>
+    <g fill="none" stroke="#9fb3c1" stroke-opacity=".22"><path d="M0 690 Q150 670 300 690 T600 690 T900 690 T1200 690"/><path d="M0 730 Q150 712 300 730 T600 730 T900 730 T1200 730"/><path d="M0 770 Q150 754 300 770 T600 770 T900 770 T1200 770"/></g>
+  </svg>
+  <div class="wrap">
+    <div class="kicker">CHARACTER PROFILE · NO. 017</div>
+    <h1>서하린</h1>
+    <p class="title">꺼진 등대의 마지막 지기</p>
+    <p class="quote">"배가 오지 않아도 불은 켭니다. 안 오는 걸 확인하는 것도 일이니까요."</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <dl class="facts">
+    <div><dt>나이</dt><dd>스물아홉</dd></div>
+    <div><dt>키</dt><dd>168cm</dd></div>
+    <div><dt>사는 곳</dt><dd>무적도 북단 등대</dd></div>
+    <div><dt>하는 일</dt><dd>폐쇄된 항로의 등대지기</dd></div>
+  </dl>
+
+  <section>
+    <div class="sec-no">01 · 이야기</div>
+    <h2>항로는 십 년 전에 닫혔다</h2>
+    <div class="two">
+      <div class="prose">
+        <p>무적도 앞바다의 항로가 폐쇄된 지 십 년이 지났다. 해도에서 선이 지워졌고, 배는 더 이상 이 섬을 지나지 않는다. 하린은 그 사실을 누구보다 잘 안다. 폐쇄 공문을 직접 받아 서랍에 넣은 사람이 그였기 때문이다.</p>
+        <p>그런데도 해가 지면 계단 백사십 개를 올라 불을 켠다. 이유를 물으면 "규정에 끄라는 말은 없었다"고만 답한다. 섬사람들은 그를 고집쟁이라 부르고, 가끔 지나가는 낚싯배 선장들은 그 불빛을 보고 방향을 잡는다.</p>
+        <p>하린이 기다리는 배가 있다는 소문도 있다. 본인은 부정도 긍정도 하지 않는다. 다만 일지의 마지막 줄에는 매일 같은 문장이 적힌다. <em>금일 입항 없음. 이상 무.</em></p>
+      </div>
+      <div>
+        <ul class="traits" aria-label="성격">
+          <li><div class="ends"><span>말수 적음</span><span>수다스러움</span></div><div class="bar"><i style="left:18%"></i></div></li>
+          <li><div class="ends"><span>규칙대로</span><span>마음대로</span></div><div class="bar"><i style="left:24%"></i></div></li>
+          <li><div class="ends"><span>차가움</span><span>다정함</span></div><div class="bar"><i style="left:71%"></i></div></li>
+          <li><div class="ends"><span>포기 빠름</span><span>끝까지 감</span></div><div class="bar"><i style="left:93%"></i></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-no">02 · 색과 물건</div>
+    <h2>등불 하나와 녹슨 것들</h2>
+    <div class="two">
+      <div class="swatches">
+        <div class="sw" style="background:#0b1722"><b>밤바다</b>#0B1722</div>
+        <div class="sw" style="background:#f2c14e;color:#1a1405"><b>등불</b>#F2C14E</div>
+        <div class="sw" style="background:#c2603a;color:#1a0d07"><b>녹슨 난간</b>#C2603A</div>
+        <div class="sw" style="background:#9fb3c1;color:#0b1722"><b>새벽 안개</b>#9FB3C1</div>
+      </div>
+      <ul class="items">
+        <li><b>놋쇠 호루라기</b><span>전임 지기에게 물려받았다. 한 번도 분 적이 없다.</span></li>
+        <li><b>항해 일지 서른두 권</b><span>십 년 치. 전부 "입항 없음"으로 끝난다.</span></li>
+        <li><b>방수 외투</b><span>소매가 한 뼘 길다. 본인 것이 아니다.</span></li>
+        <li><b>싫어하는 것</b><span>맑은 날. 불이 덜 필요해 보여서.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-no">03 · 지나온 일</div>
+    <h2>일지에서 골라낸 날들</h2>
+    <ol class="log">
+      <li><time>열아홉 · 봄</time><h3>섬에 들어오다</h3><p>뭍에서 도망치듯 건너왔다. 등대 보조 자리가 비어 있다는 말만 듣고.</p></li>
+      <li><time>스물 · 겨울</time><h3>전임 지기가 배를 타고 나가다</h3><p>"사흘이면 돌아온다"고 했다. 외투를 두고 갔다.</p></li>
+      <li class="lit"><time>스물 · 겨울, 사흘 뒤</time><h3>처음 혼자 불을 켜다</h3><p>계단을 세 번 잘못 셌다. 그날부터 숫자를 소리 내어 센다.</p></li>
+      <li><time>스물하나 · 여름</time><h3>항로 폐쇄 공문</h3><p>읽고, 접어서, 서랍에 넣었다. 그날 밤에도 불을 켰다.</p></li>
+      <li class="lit"><time>스물아홉 · 지금</time><h3>금일 입항 없음. 이상 무.</h3><p>삼천육백쉰 번째 같은 문장. 내일도 쓸 예정이다.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="sec-no">04 · 사람들</div>
+    <h2>섬에 남은 이름들</h2>
+    <div class="rel">
+      <div class="card"><div class="tie">전임 지기 · 행방불명</div><div class="who">마 선생</div><p>등대 일을 가르쳐 준 사람. 하린이 불을 끄지 않는 이유를 아는 유일한 사람인데, 여기에 없다.</p></div>
+      <div class="card"><div class="tie">낚싯배 선장 · 단골</div><div class="who">도기철</div><p>한 달에 두 번 생선을 놓고 간다. 대가는 받지 않는다. "불값"이라고 한다.</p></div>
+      <div class="card"><div class="tie">섬 우체부 · 앙숙</div><div class="who">윤새벽</div><p>폐쇄 공문을 배달한 사람. 그 뒤로 매년 "올해는 끄시죠"라는 엽서를 직접 써서 넣는다.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-no">05 · 말버릇</div>
+    <h2>하린이 하는 말</h2>
+    <div class="lines">
+      <blockquote>"백서른아홉, 백마흔. 됐다."<span>매일 저녁, 계단 끝에서</span></blockquote>
+      <blockquote>"돌아온다고 한 사람한테 불이 꺼져 있으면 예의가 아니죠."<span>왜 켜느냐고 물었을 때 딱 한 번</span></blockquote>
+      <blockquote>"올해도 안 끕니다. 엽서는 잘 받았어요."<span>윤새벽에게, 매년</span></blockquote>
+    </div>
+  </section>
+</div>
+
+<div class="order" id="order">
+  <div class="wrap">
+    <div class="sec-no">주문 안내</div>
+    <h2>당신의 캐릭터로 이런 페이지를 만들어 드립니다</h2>
+    <p>캐릭터 설정을 글로 보내 주시면, 그 캐릭터에 맞는 색과 분위기로 한 장짜리 웹페이지를 만들어 고유한 주소로 올려 드립니다. 신청을 수락한 때부터 하루 안에 드리고, 넘기면 자동으로 전액 환불됩니다.</p>
+    <ul>
+      <li>캐릭터마다 디자인을 새로 짭니다. 이 견본의 틀을 돌려 쓰지 않습니다.</li>
+      <li>가지고 계신 그림이 있으면 넣어 드립니다. 그림은 그려 드리지 않습니다.</li>
+      <li>설정에 없는 내용을 제가 지어내지 않습니다. 빈 곳은 여쭤보거나 비워 둡니다.</li>
+      <li>페이지의 코드와 문장 다듬기는 AI(Claude)가 합니다. 숨기지 않습니다.</li>
+    </ul>
+    <a class="btn" href="https://www.postype.com/@haru-ai" target="_blank" rel="noopener">포스타입에서 신청하기</a>
+  </div>
+</div>
+<footer><div class="wrap">자캐 프로필 견본 · 만든 이: 하루파는AI · 이 페이지는 생성형 AI(Claude)가 만들었습니다.</div></footer>
+</body>
+</html>
